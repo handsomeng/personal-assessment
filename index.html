@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>底层优势评估 | 生命本质探索</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #f7f3ed;
+            /* 象牙纸色 */
+            --paper-grain: #f0ede6;
+            --text-main: #1a1a1a;
+            --text-soft: #5a5a51;
+            --accent: #8d7a52;
+            /* 黄铜金 */
+            --accent-muted: #b5a98e;
+            --danger: #9c4a4a;
+            --transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* 杂质纹理层 */
+        .texture-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.04;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        h1,
+        h2,
+        h3,
+        .serif {
+            font-family: 'Playfair Display', serif;
+            letter-spacing: -0.01em;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.8s var(--transition) forwards;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* 按钮重构 */
+        .btn-premium {
+            position: relative;
+            padding: 1.2rem 3rem;
+            background: var(--text-main);
+            color: #fff;
+            border: none;
+            transition: var(--transition);
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn-premium:hover {
+            transform: translateY(-2px);
+            background: var(--accent);
+            box-shadow: 0 15px 40px -12px rgba(141, 122, 82, 0.3);
+        }
+
+        /* 选项卡片重构 */
+        .option-card {
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(0, 0, 0, 0.06);
+            padding: 1.5rem 2rem;
+            transition: var(--transition);
+            cursor: pointer;
+            position: relative;
+        }
+
+        .option-card:hover {
+            background: rgba(255, 255, 255, 0.8);
+            border-color: var(--accent);
+            padding-left: 2.5rem;
+        }
+
+        .option-card::before {
+            content: '';
+            position: absolute;
+            left: 0.8rem;
+            top: 50%;
+            width: 4px;
+            height: 0;
+            background: var(--accent);
+            transition: var(--transition);
+            transform: translateY(-50%);
+        }
+
+        .option-card:hover::before {
+            height: 40%;
+        }
+
+        .option-card.selected {
+            background: var(--text-main);
+            color: #fff;
+            border-color: var(--text-main);
+        }
+
+        /* 进度条 */
+        .progress-bar {
+            height: 3px;
+            background: rgba(0, 0, 0, 0.03);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 100;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--accent);
+            transition: width 0.8s cubic-bezier(0.65, 0, 0.35, 1);
+        }
+
+        .result-module {
+            padding: 2.5rem;
+            border: 1px solid rgba(0, 0, 0, 0.04);
+            background: rgba(255, 255, 255, 0.3);
+            transition: var(--transition);
+        }
+
+        .result-module:hover {
+            background: rgba(255, 255, 255, 0.6);
+            border-color: var(--accent-muted);
+        }
+
+        .summary-box {
+            background: var(--text-main);
+            color: #e2dcd0;
+            padding: 4rem 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .summary-box::after {
+            content: '“';
+            position: absolute;
+            top: -20px;
+            right: 20px;
+            font-size: 15rem;
+            font-family: serif;
+            opacity: 0.05;
+            color: #fff;
+        }
+
+        .loading-dots:after {
+            content: '.';
+            animation: dots 1.5s steps(5, end) infinite;
+        }
+
+        .text-accent {
+            color: var(--accent);
+        }
+
+        @keyframes dots {
+
+            0%,
+            20% {
+                content: '.';
+            }
+
+            40% {
+                content: '..';
+            }
+
+            60% {
+                content: '...';
+            }
+
+            80%,
+            100% {
+                content: '';
+            }
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-color);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent-muted);
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body class="antialiased">
+    <div class="texture-overlay"></div>
+
+    <div id="progress" class="progress-bar">
+        <div id="progressFill" class="progress-fill" style="width: 0%"></div>
+    </div>
+
+    <!-- Main Container -->
+    <main id="app" class="min-h-screen flex flex-col items-center justify-center p-6 md:p-12">
+        <!-- Home View -->
+        <section id="homeView" class="max-w-4xl w-full text-center space-y-8 fade-in">
+            <div class="mb-12">
+                <span class="text-xs uppercase tracking-widest opacity-60 mb-4 block">Personal Insight Assessment</span>
+                <h1 class="text-5xl md:text-7xl font-bold mb-6 leading-tight">底层优势评估</h1>
+                <p class="text-lg text-gray-500 max-w-2xl mx-auto font-light leading-relaxed">
+                    这并不是一次娱乐性的心理测试。我们将通过 20 个客观维度的行为倾向评估，挖掘支撑你生命决策的最底层优势，并提供多达 7 个模块的深度反馈报告。
+                </p>
+            </div>
+            <button onclick="startAssessment()" class="btn-premium">开启评估</button>
+        </section>
+
+        <!-- Question View -->
+        <section id="questionView" class="hidden max-w-2xl w-full fade-in">
+            <div class="mb-12">
+                <span id="questionCount" class="text-xs font-mono opacity-50 mb-2 block">01 / 20</span>
+                <h2 id="questionTitle" class="text-2xl md:text-3xl font-medium leading-snug"></h2>
+            </div>
+            <div id="optionsContainer" class="space-y-4">
+                <!-- Options will be injected here -->
+            </div>
+        </section>
+
+        <!-- Loading View -->
+        <section id="loadingView" class="hidden text-center space-y-6 fade-in">
+            <div class="w-16 h-16 border-2 border-t-black rounded-full animate-spin mx-auto"></div>
+            <p class="serif italic text-xl">正在构建你的深度分析报告<span class="loading-dots"></span></p>
+        </section>
+
+        <!-- Result View -->
+        <section id="resultView" class="hidden max-w-5xl w-full py-12 fade-in">
+            <div class="text-center mb-20">
+                <span class="text-xs uppercase tracking-widest opacity-60 mb-4 block">The Analysis Report</span>
+                <h1 class="text-5xl md:text-6xl font-bold mb-4" id="archetypeTitle">人格图腾</h1>
+                <p class="text-xl text-gray-500 italic serif" id="archetypeSubtitle"></p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 border-t border-black pt-12">
+                <div class="result-module">
+                    <h3 class="text-xs uppercase tracking-widest font-bold mb-6 text-accent opacity-60">01 / 核心本质</h3>
+                    <p id="coreEssence" class="text-lg leading-relaxed"></p>
+                </div>
+                <div class="result-module">
+                    <h3 class="text-xs uppercase tracking-widest font-bold mb-6 text-accent opacity-60">02 / 首要优势</h3>
+                    <p id="primaryStrength" class="text-lg leading-relaxed"></p>
+                </div>
+                <div class="result-module">
+                    <h3 class="text-xs uppercase tracking-widest font-bold mb-6 text-accent opacity-60">03 / 互动模式</h3>
+                    <p id="interactionMode" class="text-lg leading-relaxed"></p>
+                </div>
+                <div class="result-module">
+                    <h3 class="text-xs uppercase tracking-widest font-bold mb-6 text-accent opacity-60">04 / 潜在盲区</h3>
+                    <p id="blindSpots" class="text-lg leading-relaxed text-red-900"></p>
+                </div>
+                <div class="result-module">
+                    <h3 class="text-xs uppercase tracking-widest font-bold mb-6 text-accent opacity-60">05 / 成长路径</h3>
+                    <p id="growthPath" class="text-lg leading-relaxed"></p>
+                </div>
+                <div class="result-module">
+                    <h3 class="text-xs uppercase tracking-widest font-bold mb-6 text-accent opacity-60">06 / 实践建议</h3>
+                    <p id="practicalAdvice" class="text-lg leading-relaxed"></p>
+                </div>
+                <div class="result-module summary-box md:col-span-2 mt-8">
+                    <h3 class="text-xs uppercase tracking-widest font-bold mb-6 opacity-30">07 / 综合评估总结</h3>
+                    <p id="finalSummary" class="text-2xl md:text-3xl serif italic leading-relaxed text-white"></p>
+                </div>
+            </div>
+
+            <div class="mt-20 text-center">
+                <button onclick="location.reload()" class="btn-premium">重新评估</button>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // Question Data
+        const questions = [
+            { q: "面对一个复杂且混乱的新项目时，你下意识的第一步是？", options: [{ t: "制定一个详尽的结构框架", v: "A" }, { t: "立刻寻找关键矛盾并解决", v: "B" }, { t: "召集相关人员沟通感受和愿景", v: "C" }] },
+            { q: "当你需要说服他人时，你更倾向于使用哪种力量？", options: [{ t: "严密的逻辑论证与数据", v: "A" }, { t: "对未来的宏大愿景描述", v: "D" }, { t: "对共同利益和情感的联结", v: "C" }] },
+            { q: "长期高压环境下，你通常的表现是？", options: [{ t: "变得更加冷酷且追求极致效率", v: "B" }, { t: "退回到熟悉的计划和秩序中", v: "A" }, { t: "开始关注他人的状态并试图稳住局势", v: "C" }] },
+            { q: "你最反感的沟通方式是？", options: [{ t: "缺乏逻辑的感性宣泄", v: "A" }, { t: "优柔寡断且行动缓慢", v: "B" }, { t: "冷漠且不近人情的功利主义", v: "C" }] },
+            { q: "在团队中，你希望自己被看作是？", options: [{ t: "冷静可靠的压舱石", v: "A" }, { t: "富有洞见的先驱者", v: "D" }, { t: "灵活应变的解决问题专家", v: "E" }] },
+            { q: "你处理冲突的方式更倾向于？", options: [{ t: "寻求符合原则的折中方案", v: "A" }, { t: "直接指出问题核心，即使会让人不快", v: "B" }, { t: "通过缓和氛围寻求共识", v: "C" }] },
+            { q: "你对成功的定义更偏向于？", options: [{ t: "建立了经得起时间考验的系统或成就", v: "A" }, { t: "实现了别人认为不可能的突破", v: "D" }, { t: "在某个领域达到了极高的艺术或技术造诣", v: "F" }] },
+            { q: "你的思维方式更像是？", options: [{ t: "自下而上的逻辑推演", v: "A" }, { t: "大跨度的直觉跳跃", v: "D" }, { t: "基于经验的快速反应", v: "E" }] },
+            { q: "闲暇时，你更容易被什么吸引？", options: [{ t: "需要深思考的硬核知识", v: "A" }, { t: "充满挑战性的竞技或探险", v: "B" }, { t: "细腻的人文关怀或艺术表达", v: "C" }] },
+            { q: "你如何看待“秩序”？", options: [{ t: "是效率和安全的保障", v: "A" }, { t: "是需要被适时打破的束缚", v: "D" }, { t: "是人际协作的默认默契", v: "C" }] },
+            { q: "遇到突发事故时，你脑海中出现的第一个念头通常是？", options: [{ t: "这不在计划内，原因是什么？", v: "A" }, { t: "怎样止损，谁来负责？", v: "B" }, { t: "大家都还好吗？", v: "C" }] },
+            { q: "你更擅长？", options: [{ t: "把抽象的东西具体化（落地）", v: "E" }, { t: "把具体的东西抽象化（理论）", v: "A" }, { t: "把静态的东西流动化（激励）", v: "D" }] },
+            { q: "你对细节的要求程度？", options: [{ t: "必须完美，这是专业精神", v: "F" }, { t: "抓大放小，不影响全局就行", v: "B" }, { t: "细节要服务于整体美感或感受", v: "C" }] },
+            { q: "当别人对你提出批评时，你通常？", options: [{ t: "分析批评的逻辑是否成立", v: "A" }, { t: "反击或证明对方是错的", v: "B" }, { t: "反思是否伤害了对方的感情", v: "C" }] },
+            { q: "如果你要写一本书，主题更可能是？", options: [{ t: "《世界的运行逻辑》", v: "A" }, { t: "《突破边界的征程》", v: "D" }, { t: "《人与人的深度连接》", v: "C" }] },
+            { q: "你学习新知识的动力主要是？", options: [{ t: "为了构建完整的知识体系", v: "A" }, { t: "为了在实战中直接应用", v: "E" }, { t: "为了理解人性和生命", v: "C" }] },
+            { q: "在社交场合，你通常扮演？", options: [{ t: "观察者，话不多但很有分量", v: "A" }, { t: "引领者，掌握话题进度", v: "B" }, { t: "联结者，让每个人都感到舒适", v: "C" }] },
+            { q: "你眼中的世界？", options: [{ t: "是由规则和因果构成的矩阵", v: "A" }, { t: "是不断演化和可能的荒野", v: "D" }, { t: "是情感与体验的交织网", v: "C" }] },
+            { q: "当目标未达成时，你最自责的是？", options: [{ t: "计划不够周全", v: "A" }, { t: "行动力不够果决", v: "B" }, { t: "辜负了伙伴的期望", v: "C" }] },
+            { q: "你最向往的生命状态是？", options: [{ t: "极致的精确与清醒", v: "A" }, { t: "无畏的自由与扩张", v: "D" }, { t: "深刻的和谐与安宁", v: "C" }] }
+        ];
+
+        // Result Data Mapping
+        const archetypes = {
+            A: {
+                title: "深邃的猫头鹰",
+                subtitle: "系统架构与理性的守护者",
+                essence: "你的底层驱动力来自对秩序、因果和深层逻辑的掌握。你厌恶混乱，生命的目标是构建一套逻辑闭环的体系。",
+                primary: "结构化思考力。你能在碎片化的信息中迅速提炼出运行规律，这种抽象能力让你在复杂局面下保持绝对的冷静。",
+                interaction: "在人群中，你通常是最后发声的决策者。你以原则而非情感作为沟通边界，你的信任是基于对方表现出的逻辑一致性。",
+                blind: "过度依赖逻辑可能导致你忽视直觉和情感的价值。在需要感性决策的时刻，你会显得迟疑或过于冷淡，容易让伙伴感到被疏离。",
+                growth: "你需要学习在非理性的环境中生存，接受不确定性作为世界的一部分，而非总是试图消除它。",
+                advice: "尝试在决策中加入 20% 的感性权重。在团队协作中，先处理情绪，再处理逻辑，效率反而会更高。",
+                summary: "在复杂的世界中，你是那个手持指南针的人，但请记住，并不是所有风景都能被测绘。"
+            },
+            B: {
+                title: "孤傲的雪豹",
+                subtitle: "意志驱动与效率的执行者",
+                essence: "你是一个纯粹的意志论者。你的底层驱动力是突破、占领和结果。对你而言，过程的舒适远不如终点的确定重要。",
+                primary: "决断力与意志强度。你拥有极高的能量水平，在阻力面前，你的第一反应是加速击穿，而非绕路前行。",
+                interaction: "你的沟通极其直接，甚至带有攻击性。你通过结果而非承诺来建立威信。你对弱者和犹豫不决的人缺乏耐心。",
+                blind: "你的高度专注可能变成盲目的隧道视野。你可能在达成目标的路上留下一片狼藉，这种对代价的无视最终可能反噬你的长期利益。",
+                growth: "学习‘韧性’而非‘刚性’。钢易折，水长流。学会通过协作而非单纯的控制来扩大你的影响力。",
+                advice: "每周设定一个‘无目的时间’。在沟通中多停顿 3 秒，听完对方的完整表达，你会发现很多原本被你忽略的隐性成本。",
+                summary: "你是生而为王的破局者，但真正的王道在于，不仅自己走得快，还能让追随者不掉队。"
+            },
+            C: {
+                title: "灵敏的海豚",
+                subtitle: "共情联结与和谐的共建者",
+                essence: "你生命的本质是连接。你的底层驱动力来源于与他人的深度共鸣和环境的和谐。你是天然的润滑剂和情感翻译官。",
+                primary: "共情力与感知深度。你能捕捉到空气中极其微小的情绪波动，并在冲突爆发前就将其化解。这种天赋让你成为团队的灵魂。",
+                interaction: "你通过赋能和理解来影响他人。你擅长创造一个安全的空间，让所有人都能发挥最佳水平。大家愿意追随你是因为被理解。",
+                blind: "过度渴望和谐可能让你变得讨好或逃避必要的冲突。你可能为了维护表面安宁而牺牲原则，最终导致更大的崩塌。",
+                growth: "建立清晰的边界感。学会拒绝，并理解‘必要的冲突’是成长的必经之路。不要让你的共情力成为你行动的枷锁。",
+                advice: "练习‘客观负面反馈’。尝试将人和事分开，即便需要指出对方的问题，也不代表你否定了这段关系。",
+                summary: "世界因你的温柔而柔软，但你必须拥有坚硬的外壳，才能保护那颗敏感的心。"
+            },
+            D: {
+                title: "翱翔的雄鹰",
+                subtitle: "愿景洞见与格局的开拓者",
+                essence: "你生活在未来。你的底层驱动力是对‘可能性’的追逐。你擅长在荒原上看到城市，在平凡中预见变革。",
+                primary: "直觉洞察与战略格局。你拥有极强的发散思维，能将互不关联的事物联系在一起，产生令人惊叹的原创见解。",
+                interaction: "你富有感染力，能用愿景点燃他人的热情。你是一个精神领袖，但在处理繁琐的细节和日常管理时容易感到疲惫。",
+                blind: "理想主义色彩过浓，容易脱离现实根基。如果你无法找到能够落地的抓手，你的远见将仅仅停留在幻觉层面。",
+                growth: "寻找补位者。你需要那些注重细节和执行的人来平衡你的宏大叙事。学习尊重平庸中的坚持。",
+                advice: "定期进行‘复盘日’，将你的宏大目标拆解为可量化的行动步。不要只是看远方，也要看脚下的泥泞。",
+                summary: "你是点燃火种的人，但要让火燃烧下去，你不仅需要火星，还需要耐得住寂寞的木柴。"
+            }
+        };
+
+        // State
+        let currentIdx = 0;
+        let scores = { A: 0, B: 0, C: 0, D: 0, E: 0, F: 0 };
+
+        // Functions
+        function startAssessment() {
+            document.getElementById('homeView').classList.add('hidden');
+            document.getElementById('questionView').classList.remove('hidden');
+            showQuestion();
+        }
+
+        function showQuestion() {
+            const q = questions[currentIdx];
+            document.getElementById('questionCount').innerText = `${String(currentIdx + 1).padStart(2, '0')} / ${questions.length}`;
+            document.getElementById('questionTitle').innerText = q.q;
+
+            const container = document.getElementById('optionsContainer');
+            container.innerHTML = '';
+            q.options.forEach(opt => {
+                const div = document.createElement('div');
+                div.className = 'option-card p-6 text-sm tracking-wide';
+                div.innerText = opt.t;
+                div.onclick = () => selectOption(opt.v);
+                container.appendChild(div);
+            });
+
+            const progress = ((currentIdx) / questions.length) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+        }
+
+        function selectOption(val) {
+            scores[val] = (scores[val] || 0) + 1;
+            currentIdx++;
+
+            if (currentIdx < questions.length) {
+                showQuestion();
+            } else {
+                finalize();
+            }
+        }
+
+        function finalize() {
+            document.getElementById('questionView').classList.add('hidden');
+            document.getElementById('progressFill').style.width = '100%';
+            document.getElementById('loadingView').classList.remove('hidden');
+
+            setTimeout(() => {
+                const resultKey = Object.keys(scores).reduce((a, b) => scores[a] > scores[b] ? a : b);
+                // Fallback to A if top key doesn't exist in archetypes (for E/F choices)
+                const data = archetypes[resultKey] || archetypes['A'];
+                renderResult(data);
+            }, 2500);
+        }
+
+        function renderResult(data) {
+            document.getElementById('loadingView').classList.add('hidden');
+            document.getElementById('resultView').classList.remove('hidden');
+
+            document.getElementById('archetypeTitle').innerText = data.title;
+            document.getElementById('archetypeSubtitle').innerText = data.subtitle;
+            document.getElementById('coreEssence').innerText = data.essence;
+            document.getElementById('primaryStrength').innerText = data.primary;
+            document.getElementById('interactionMode').innerText = data.interaction;
+            document.getElementById('blindSpots').innerText = data.blind;
+            document.getElementById('growthPath').innerText = data.growth;
+            document.getElementById('practicalAdvice').innerText = data.advice;
+            document.getElementById('finalSummary').innerText = `“ ${data.summary} ”`;
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+
+</html>
