@@ -148,10 +148,17 @@
         }
 
         .result-module {
-            padding: 2.5rem;
+            padding: 1.5rem;
+            /* 移动端缩小间距 */
             border: 1px solid rgba(0, 0, 0, 0.04);
             background: rgba(255, 255, 255, 0.3);
             transition: var(--transition);
+        }
+
+        @media (min-width: 768px) {
+            .result-module {
+                padding: 2.5rem;
+            }
         }
 
         .result-module:hover {
@@ -162,9 +169,16 @@
         .summary-box {
             background: var(--text-main);
             color: #e2dcd0;
-            padding: 4rem 3rem;
+            padding: 2.5rem 1.5rem;
+            /* 移动端默认 */
             position: relative;
             overflow: hidden;
+        }
+
+        @media (min-width: 768px) {
+            .summary-box {
+                padding: 4rem 3rem;
+            }
         }
 
         .summary-box::after {
@@ -235,9 +249,10 @@
         <!-- Home View -->
         <section id="homeView" class="max-w-4xl w-full text-center space-y-8 fade-in">
             <div class="mb-12">
-                <span class="text-xs uppercase tracking-widest opacity-60 mb-4 block">Personal Insight Assessment</span>
-                <h1 class="text-5xl md:text-7xl font-bold mb-6 leading-tight">底层优势评估</h1>
-                <p class="text-lg text-gray-500 max-w-2xl mx-auto font-light leading-relaxed">
+                <span class="text-[10px] md:text-xs uppercase tracking-[0.2em] opacity-60 mb-4 block">Personal Insight
+                    Assessment</span>
+                <h1 class="text-4xl sm:text-5xl md:text-7xl font-bold mb-6 leading-[1.1]">底层优势评估</h1>
+                <p class="text-base md:text-lg text-soft max-w-2xl mx-auto font-light leading-relaxed px-4 md:px-0">
                     这并不是一次娱乐性的心理测试。我们将通过 20 个客观维度的行为倾向评估，挖掘支撑你生命决策的最底层优势，并提供多达 7 个模块的深度反馈报告。
                 </p>
             </div>
@@ -263,10 +278,11 @@
 
         <!-- Result View -->
         <section id="resultView" class="hidden max-w-5xl w-full py-12 fade-in">
-            <div class="text-center mb-20">
-                <span class="text-xs uppercase tracking-widest opacity-60 mb-4 block">The Analysis Report</span>
-                <h1 class="text-5xl md:text-6xl font-bold mb-4" id="archetypeTitle">人格图腾</h1>
-                <p class="text-xl text-gray-500 italic serif" id="archetypeSubtitle"></p>
+            <div class="text-center mb-12 md:mb-20 px-4">
+                <span class="text-[10px] md:text-xs uppercase tracking-widest opacity-60 mb-4 block">The Analysis
+                    Report</span>
+                <h1 class="text-4xl md:text-6xl font-bold mb-4" id="archetypeTitle">人格图腾</h1>
+                <p class="text-lg md:text-xl text-soft italic serif" id="archetypeSubtitle"></p>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-12 border-t border-black pt-12">
